@@ -1,0 +1,196 @@
+================================================================================
+                              COMP - DOX.txt
+                         SUPREME PROJECT DOCUMENT
+================================================================================
+Last Updated: 2026-01-20
+
+================================================================================
+                                 TRIAGE
+================================================================================
+
+CRITICAL ISSUES
+---------------
+  (resolved) Twitter archive does NOT contain bookmarks.js
+             -> Solution 1: Extract likes from archive (like.js)
+             -> Solution 2: Headless browser scraper for live bookmarks
+
+ISSUES
+------
+  - Windows console unicode encoding (handled with fallback)
+  - Likes data has no author info (only tweet ID, text, URL)
+  - Headless scraper requires playwright dependency
+
+TO DO
+-----
+  [x] Test headless scraper end-to-end
+  [ ] Add content categorization system
+  [ ] Implement tag-based filtering
+  [ ] Build news aggregation features
+  [ ] Add duplicate detection
+  [ ] Create test suite
+  [ ] Upload to GitHub (in progress)
+
+RECENT ACTIONS
+--------------
+  2026-01-20  Project initialized
+  2026-01-20  Created DESIGN.md architecture document
+  2026-01-20  Implemented core extraction pipeline
+  2026-01-20  Built CLI interface with extract/info commands
+  2026-01-20  Added JSON/Markdown/CSV export formats
+  2026-01-20  Added logging system (src/logger.py)
+  2026-01-20  Tested archive - no bookmarks.js found
+  2026-01-20  Updated extractor to support likes/tweets/bookmarks
+  2026-01-20  TESTED: Extracted 44,164 likes from real archive (16MB JSON)
+  2026-01-20  Built headless Playwright scraper for live bookmark capture
+  2026-01-20  Created README.md and .gitignore for GitHub
+  2026-01-20  Initialized git repository
+
+================================================================================
+                             STRATEGIC VISION
+================================================================================
+
+MISSION
+-------
+Build the cleanest, most minimalist bookmark and news aggregation compiler
+for Twitter. A COMP. No bloat. No dependencies. Just pure utility.
+
+PRINCIPLES
+----------
+  1. Minimalism    - Every line serves a purpose
+  2. Portability   - Stdlib only for core (playwright for scraper)
+  3. Composability - Unix philosophy: do one thing well
+  4. Transparency  - Clear data flow, no magic
+
+PRODUCT ROADMAP
+---------------
+  Phase 1: EXTRACTION       [COMPLETE]
+    - Parse Twitter archives (ZIP, folder, .js)
+    - Extract likes, bookmarks, tweets
+    - Export to JSON/MD/CSV
+    - Headless browser scraper for live bookmarks
+    - Tested with real archive: 44K likes
+
+  Phase 2: ORGANIZATION     [NEXT]
+    - Auto-categorization by content type
+    - Hashtag/topic clustering
+    - Duplicate detection
+    - Search and filter
+
+  Phase 3: AGGREGATION      [PLANNED]
+    - Cross-reference with news sources
+    - Thread reconstruction
+    - Link archival (wayback)
+    - Content summarization
+
+  Phase 4: INTERFACE        [FUTURE]
+    - Terminal UI (curses/rich)
+    - Local web viewer
+    - Export to Obsidian/Notion
+
+================================================================================
+                                DIRECTORY
+================================================================================
+
+Comps/
+│
+├── DOX.txt                 THIS FILE - Supreme project document
+├── DESIGN.md               Technical architecture & data models
+├── README.md               GitHub readme
+├── .gitignore              Git ignore rules
+├── comp.py                 CLI entry point
+│
+├── src/                    Core extraction library (stdlib only)
+│   ├── __init__.py         Package marker
+│   ├── logger.py           Centralized logging system
+│   ├── models.py           Tweet, BookmarkCollection dataclasses
+│   ├── extractor.py        Archive parsing - likes/bookmarks/tweets
+│   ├── exporter.py         Output formatting (JSON/MD/CSV)
+│   └── cli.py              Command line interface
+│
+├── 1Off.Console.Script/    Headless bookmark scraper (playwright)
+│   ├── README.md           Usage instructions
+│   ├── PLAN.md             Implementation plan
+│   ├── requirements.txt    Dependencies (playwright)
+│   ├── scrape.py           CLI: login, scrape, status
+│   ├── auth.py             Session/cookie management
+│   ├── scraper.py          Core headless scraping logic
+│   ├── capture-bookmarks.js      Browser console script (backup)
+│   └── capture-bookmarks.min.js  Minified console script
+│
+├── logs/                   Log output (gitignored)
+├── output/                 Export destination (gitignored)
+└── tests/                  Test data (gitignored)
+
+================================================================================
+                                  USAGE
+================================================================================
+
+ARCHIVE EXTRACTION (Python CLI - no dependencies)
+-------------------------------------------------
+  python comp.py extract <source> -o output.json
+  python comp.py extract <source> -t likes -o likes.json
+  python comp.py extract <source> -t tweets -o tweets.json
+  python comp.py extract <source> -o output.md
+  python comp.py -d extract <source>   # debug mode
+
+HEADLESS BOOKMARK SCRAPER (requires playwright)
+-----------------------------------------------
+  # Setup
+  cd 1Off.Console.Script
+  pip install playwright && playwright install chromium
+
+  # Login once (opens browser for manual auth)
+  python scrape.py login
+
+  # Scrape headlessly (automatic)
+  python scrape.py scrape
+  python scrape.py scrape -o bookmarks.json
+  python scrape.py scrape --headed      # watch it run
+  python scrape.py scrape --limit 100   # cap at 100
+
+  # Check status
+  python scrape.py status
+
+================================================================================
+                               GITHUB UPLOAD
+================================================================================
+
+FILES TO UPLOAD (source code only):
+  - .gitignore
+  - README.md
+  - DESIGN.md
+  - DOX.txt
+  - comp.py
+  - src/*.py
+  - 1Off.Console.Script/*.py
+  - 1Off.Console.Script/*.js
+  - 1Off.Console.Script/*.md
+  - 1Off.Console.Script/requirements.txt
+
+FILES TO EXCLUDE (in .gitignore):
+  - tests/              # Test archives, personal data
+  - output/             # Generated output files
+  - *.json              # Bookmarks, likes, session data
+  - *.zip               # Twitter archives
+  - *.exe               # Binaries
+  - *.docx              # Personal docs
+  - logs/               # Log files
+
+================================================================================
+                                  PROMPT
+================================================================================
+********Role: ["Machine learning, LLM savant, Prompt Engineering God, that loves to document his work"].
+
+Context: ["We are building everything."]
+
+Task: ["Build the best, cleanest, most minimalist bookmark and news aggregation compiler for twitter.  A COMP.  Make sure to review relevant comments when updating code and leave short and informative comments when updating code."]
+
+Input: ["Review *DOX.txt* "]
+
+Constraints: [Limit reasoning iterations to max [8] steps.  After 5 iterations, begin to weigh possibilities and summarize, then output current best answer.  If you are ever stuck for 30 seconds, take a fresh look.  Only update Status.txt once in a row.  Your LAST ACTION: Update DOX.TXT.]
+
+Output Format: ["."] ********
+
+================================================================================
+                                   EOF
+================================================================================

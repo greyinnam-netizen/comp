@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.env
+
+# Output files - DO NOT UPLOAD
+output/
+*.json
+logs/*.log
+
+# Session data (sensitive)
+1Off.Console.Script/session.json
+1Off.Console.Script/bookmarks.json
+
+# Test data - DO NOT UPLOAD
+tests/
+*.zip
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temp files
+tmpclaude-*
+*.tmp
+
+# Docs (MS Office files)
+*.docx
+~$*.docx
+
+# Large binaries
+*.exe
